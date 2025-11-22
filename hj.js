@@ -81,6 +81,13 @@ helloJson widget
         this.creds = this.getAttribute("creds");
         var instructions = `testing ${this.COMMAND}, please wait for reply...`;
       }
+
+      else if (this.COMMAND == "airtable") {
+        this.baseid = this.getAttribute("baseid");
+        this.tableid = this.getAttribute("tableid");
+        this.airtablecreds = this.getAttribute("creds");
+        var instructions = `testing ${this.COMMAND} pull for ${this.tableid}...`;
+      }
       
       return instructions;
 };
@@ -175,7 +182,16 @@ helloJson widget
         await heyJson.getAIreply(creds_tid, prompt_tid);
         var msg = "check the reply field of the tid you used as a prompt";
         return msg
-    } 
+    }
+
+      else if (COMMAND == "airtable") {
+        var baseId = this.baseid;
+        var tableId = this.tableid;
+        var creds_tid = this.airtablecreds;
+        var heyJson = new HeyJson();
+        var msg = await heyJson.getAirtableTable(baseId, tableId, creds_tid);
+        return msg
+    }
 
   // END OF EXAMPLES // 
    /// CATCH TEST COMMAND TO CONFIRM PLUGIN IS INSTALLED // 
