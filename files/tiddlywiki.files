@@ -10,21 +10,31 @@
 			"prefix": "",
 			"suffix": ""
 		},
-		{
-			"file": "helper-fetcher.js",
-			"fields": {
-				"type": "application/javascript",
-				"title": "$:/plugins/philwonski/twplugins-hello-json-advanced/helper-fetcher.js",
-				"module-type": "library"
-			},
-			"prefix": "",
-			"suffix": ""
-		},
-		{
-			"file": "helper-wpapi.js",
-			"fields": {
-				"type": "application/javascript",
-				"title": "$:/plugins/philwonski/twplugins-hello-json-advanced/helper-wpapi.js",
+                {
+                        "file": "helper-fetcher.js",
+                        "fields": {
+                                "type": "application/javascript",
+                                "title": "$:/plugins/philwonski/twplugins-hello-json-advanced/helper-fetcher.js",
+                                "module-type": "library"
+                        },
+                        "prefix": "",
+                        "suffix": ""
+                },
+                {
+                        "file": "helper-airtable.js",
+                        "fields": {
+                                "type": "application/javascript",
+                                "title": "$:/plugins/philwonski/twplugins-hello-json-advanced/helper-airtable.js",
+                                "module-type": "library"
+                        },
+                        "prefix": "",
+                        "suffix": ""
+                },
+                {
+                        "file": "helper-wpapi.js",
+                        "fields": {
+                                "type": "application/javascript",
+                                "title": "$:/plugins/philwonski/twplugins-hello-json-advanced/helper-wpapi.js",
 				"module-type": "library"
 			},
 			"prefix": "",

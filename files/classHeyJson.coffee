@@ -1,5 +1,6 @@
 fetchJson = require('./helper-fetcher.js')
 WPAPI = require('./helper-wpapi.js')
+fetchAirtable = require('./helper-airtable.js')
 
 class HeyJson
     constructor: (@hey = {}) ->
@@ -181,6 +182,47 @@ class HeyJson
         catch e
             console.log(e)
             return "error getting AI reply in getAIreply method"
+
+    getAirtableTable: (baseId, tableId, creds_tid) =>
+        try
+            if not baseId? or baseId.trim() is ""
+                throw new Error("Airtable baseId is required")
+            if not tableId? or tableId.trim() is ""
+                throw new Error("Airtable tableId is required")
+
+            apiKey = undefined
+
+            if creds_tid?
+                creds_obj = $tw?.wiki?.getTiddler(creds_tid)
+                apiKey = creds_obj?.fields?.apikey ? creds_obj?.fields?.token ? creds_obj?.fields?.text
+
+            if not apiKey?
+                config_tid = $tw?.wiki?.getTiddler("$:/config/airtable/apikey")
+                apiKey = config_tid?.fields?.text
+
+            if not apiKey? and typeof process isnt "undefined" and process?.env?.AIRTABLE_API_KEY?
+                apiKey = process.env.AIRTABLE_API_KEY
+
+            if not apiKey?
+                throw new Error("Airtable API key not found. Provide a creds tiddler or set $:/config/airtable/apikey")
+
+            data = await fetchAirtable(baseId, tableId, apiKey)
+            records = data?.records ? []
+            title = "airtable-" + tableId
+            body = JSON.stringify(records, null, 2)
+            $tw?.wiki?.addTiddler({
+                title: title,
+                text: body,
+                type: "application/json",
+                tags: "airtableTable",
+                baseid: baseId,
+                tableid: tableId,
+                records: records.length.toString()
+            })
+            return "imported " + records.length + " Airtable records from " + tableId
+        catch e
+            console.log(e)
+            return "error fetching airtable table in getAirtableTable method"
 
     zrunMsg: =>
         # just a test method
